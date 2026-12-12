@@ -1,0 +1,287 @@
+{
+ "agreement_01": {
+  "borrower": "Northwind Logistics, Inc.",
+  "covenants": [
+   {
+    "type": "min_interest_coverage",
+    "comparator": ">=",
+    "threshold": 2.0,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 20000000.0,
+    "unit": "usd"
+   }
+  ]
+ },
+ "agreement_02": {
+  "borrower": "Bluepeak Foods Corp.",
+  "covenants": [
+   {
+    "type": "max_leverage_ratio",
+    "comparator": "<=",
+    "threshold": 3.0,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_net_worth",
+    "comparator": ">=",
+    "threshold": 50000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 50000000.0,
+    "unit": "usd"
+   }
+  ]
+ },
+ "agreement_03": {
+  "borrower": "Harbor Lane Retail LLC",
+  "covenants": [
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 20000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_net_worth",
+    "comparator": ">=",
+    "threshold": 150000000.0,
+    "unit": "usd"
+   }
+  ]
+ },
+ "agreement_04": {
+  "borrower": "Crestview Medical Holdings, Inc.",
+  "covenants": [
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 10000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "max_capex",
+    "comparator": "<=",
+    "threshold": 30000000.0,
+    "unit": "usd"
+   }
+  ]
+ },
+ "agreement_05": {
+  "borrower": "Ironleaf Manufacturing Co.",
+  "covenants": [
+   {
+    "type": "max_capex",
+    "comparator": "<=",
+    "threshold": 20000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 10000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_fixed_charge_coverage",
+    "comparator": ">=",
+    "threshold": 1.15,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_06": {
+  "borrower": "Silverline Telecom Group, Inc.",
+  "covenants": [
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 25000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_net_worth",
+    "comparator": ">=",
+    "threshold": 150000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_fixed_charge_coverage",
+    "comparator": ">=",
+    "threshold": 1.5,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_07": {
+  "borrower": "Granite Ridge Energy LLC",
+  "covenants": [
+   {
+    "type": "min_liquidity",
+    "comparator": ">=",
+    "threshold": 50000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_net_worth",
+    "comparator": ">=",
+    "threshold": 150000000.0,
+    "unit": "usd"
+   }
+  ]
+ },
+ "agreement_08": {
+  "borrower": "Meadowbrook Hospitality Corp.",
+  "covenants": [
+   {
+    "type": "min_interest_coverage",
+    "comparator": ">=",
+    "threshold": 2.5,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_09": {
+  "borrower": "Coppergate Software, Inc.",
+  "covenants": [
+   {
+    "type": "max_capex",
+    "comparator": "<=",
+    "threshold": 15000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "min_fixed_charge_coverage",
+    "comparator": ">=",
+    "threshold": 1.1,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_10": {
+  "borrower": "Redwood Freight Systems LLC",
+  "covenants": [
+   {
+    "type": "max_leverage_ratio",
+    "comparator": "<=",
+    "threshold": 4.25,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_interest_coverage",
+    "comparator": ">=",
+    "threshold": 3.0,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_fixed_charge_coverage",
+    "comparator": ">=",
+    "threshold": 1.25,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_11": {
+  "borrower": "Summit Arc Pharmaceuticals, Inc.",
+  "covenants": [
+   {
+    "type": "max_capex",
+    "comparator": "<=",
+    "threshold": 5000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "max_leverage_ratio",
+    "comparator": "<=",
+    "threshold": 3.25,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_12": {
+  "borrower": "Lakeshore Packaging Corp.",
+  "covenants": [
+   {
+    "type": "min_net_worth",
+    "comparator": ">=",
+    "threshold": 150000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "max_capex",
+    "comparator": "<=",
+    "threshold": 5000000.0,
+    "unit": "usd"
+   },
+   {
+    "type": "max_leverage_ratio",
+    "comparator": "<=",
+    "threshold": 3.5,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_13": {
+  "borrower": "Falcon Bay Aerospace, Inc.",
+  "covenants": [
+   {
+    "type": "max_leverage_ratio",
+    "comparator": "<=",
+    "threshold": 3.5,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_interest_coverage",
+    "comparator": ">=",
+    "threshold": 3.5,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_14": {
+  "borrower": "Oakmont Education Services LLC",
+  "covenants": [
+   {
+    "type": "min_interest_coverage",
+    "comparator": ">=",
+    "threshold": 2.5,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_fixed_charge_coverage",
+    "comparator": ">=",
+    "threshold": 1.25,
+    "unit": "ratio"
+   }
+  ]
+ },
+ "agreement_15": {
+  "borrower": "Tidewater Chemicals Corp.",
+  "covenants": [
+   {
+    "type": "max_leverage_ratio",
+    "comparator": "<=",
+    "threshold": 3.5,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_interest_coverage",
+    "comparator": ">=",
+    "threshold": 2.0,
+    "unit": "ratio"
+   },
+   {
+    "type": "min_net_worth",
+    "comparator": ">=",
+    "threshold": 60000000.0,
+    "unit": "usd"
+   }
+  ]
+ }
+}

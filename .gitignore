@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.venv/
+target/
+data/*.csv
+data/qdrant*/
+doc-agent/data/qdrant*/
+scorer/artifacts/
+.pytest_cache/
+.idea/

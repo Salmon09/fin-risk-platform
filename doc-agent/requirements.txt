@@ -1,0 +1,13 @@
+# LangGraph stack pinned to the last versions that use orjson.
+# Newer releases (langgraph-sdk 0.4.16+, langsmith 0.16.11+, langchain-core 1.9.4+) depend on
+# meteorjson, whose compiled file Windows Smart App Control currently blocks.
+langgraph==1.3.0
+langgraph-sdk==0.4.14
+langchain-core==1.9.2
+langsmith==0.16.10
+qdrant-client>=1.10
+google-genai>=1.0
+pydantic>=2
+pypdf
+python-dotenv
+pytest

@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+app:
+  topic: transactions
+
+scorer:
+  url: ${SCORER_URL:http://localhost:8001}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${LLM_MODEL:gemini-3.5-flash-lite}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/risk}
+    username: ${DB_USER:risk}
+    password: ${DB_PASSWORD:risk}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+---
+# Run without Postgres:  mvn spring-boot:run -Dspring-boot.run.profiles=local
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:risk
+    username: sa
+    password:

@@ -1,0 +1,54 @@
+package rules;
+
+import com.saloni.risk.model.TxnFact;
+
+// ---------- Neural signal (from the autoencoder) ----------
+rule "ML anomaly"
+when
+    $t : TxnFact( anomaly == true )
+then
+    $t.flag("ML_ANOMALY", 40);
+end
+
+rule "Strong ML anomaly"
+when
+    $t : TxnFact( anomalyNormalized > 3.0 )
+then
+    $t.flag("ML_STRONG_ANOMALY", 20);
+end
+
+// ---------- Symbolic / compliance rules (hard thresholds) ----------
+rule "Sanctioned jurisdiction"
+when
+    $t : TxnFact( country in ("KP", "IR") )
+then
+    $t.block("SANCTIONED_COUNTRY_" + $t.getCountry());
+end
+
+rule "Large value transaction"
+when
+    $t : TxnFact( amount > 10000 )
+then
+    $t.flag("LARGE_VALUE_>10K", 25);
+end
+
+rule "Crypto merchant, elevated amount"
+when
+    $t : TxnFact( merchantCategory == "crypto", amount > 2000 )
+then
+    $t.flag("CRYPTO_HIGH_AMOUNT", 20);
+end
+
+rule "Velocity"
+when
+    $t : TxnFact( txnCountLast60s > 5 )
+then
+    $t.flag("VELOCITY_>5_PER_MIN", 25);
+end
+
+rule "High-risk jurisdiction, large amount"
+when
+    $t : TxnFact( country == "RU", amount > 5000 )
+then
+    $t.flag("HIGH_RISK_JURISDICTION", 30);
+end

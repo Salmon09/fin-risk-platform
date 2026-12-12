@@ -1,0 +1,19 @@
+{
+  "without_memory": {
+    "docs": 15,
+    "first_pass_valid_%": 86.7,
+    "final_valid_%": 100.0,
+    "mean_attempts": 1.13,
+    "precision_%": 100.0,
+    "recall_%": 100.0
+  },
+  "with_memory": {
+    "docs": 15,
+    "first_pass_valid_%": 73.3,
+    "final_valid_%": 100.0,
+    "mean_attempts": 1.27,
+    "precision_%": 100.0,
+    "recall_%": 100.0
+  },
+  "retry_overhead_reduction_%": -107.7
+}
