@@ -1,4 +1,23 @@
-# Enterprise Financial Risk & Compliance Intelligence Platform
+# Enterprise Financial Risk & Compliance Intelligence Platform: agentic AI with human-in-the-loop + compliance RAG
+
+**Live demo:** _Streamlit link (added after deployment)_. Run the covenant agent on a sample credit agreement, enter
+a stressed quarter, read the cited RAG explanation and approve / escalate / reject the breach.
+
+## Core AI concepts in this project
+
+| Concept | Share | Where it lives |
+|---|---|---|
+| **Agentic AI** (headline) | 45% | LangGraph agent that extracts covenants, validates and self-corrects (max 3 attempts), tests actual figures and **pauses for a human decision** (`interrupt`) on any breach; re-tests new figures by editing graph state (`doc-agent/agent/graph.py`) |
+| **RAG** | 30% | Compliance knowledge base (covenants, breach remedies, Basel III, RBI SMA/NPA, AML reporting, SR 11-7) in Qdrant with Gemini embeddings; cited answers, relevance threshold, uncited answers refused; also writes the reviewer's breach note (`doc-agent/agent/regulations.py`) |
+| **LLM / Generative AI** | 25% | Gemini JSON extraction checked by Pydantic business rules; LangChain4j explanations for high-risk transaction alerts in the Java service |
+
+```mermaid
+pie title Core AI concepts
+  "Agentic AI" : 45
+  "RAG" : 30
+  "LLM / GenAI" : 25
+```
+
 
 Two cooperating subsystems:
 
@@ -63,10 +82,11 @@ curl -X POST localhost:8080/api/alerts/1/decision -H "Content-Type: application/
 curl "localhost:8080/api/audit?txnId=<txnId>"
 ```
 
-### 4. Covenant-extraction agent
+### 4. Covenant-extraction agent + compliance assistant
 ```bash
 cd doc-agent && pip install -r requirements.txt
-pytest -q                                            # offline tests, fake LLM
+pytest -q                                            # 17 offline tests, fake LLM (incl. headless UI test)
+streamlit run app.py                                 # demo app: agent + HITL review + compliance RAG
 python main.py data/docs/<agreement>.htm --financials max_leverage_ratio=4.2
 python -m eval.run_eval --docs data/docs             # with vs. without failure memory
 ```
@@ -94,4 +114,8 @@ python -m eval.run_eval --docs data/docs             # with vs. without failure 
 - **Honest negative result:** the error-memory loop is implemented and unit-tested, but on these clean synthetic documents first-pass failures were too rare (2/15) for it to show a benefit.
 - **Self-correction:** JSON mode without a response schema, so Pydantic (with business rules such as "leverage must be <=") is the real gate; the exact
   validation error is re-injected; Qdrant stores error → fix pairs so a similar error later is fixed on the next try.
+- **RAG for the reviewer:** when a breach is found, the agent retrieves the relevant credit-policy passages and writes a short
+  cited note (consequences, waiver, equity cure) before pausing, so the analyst decides with context. The note never decides for them.
+- **Re-test without re-reading:** new quarterly figures are applied with `graph.update_state(..., as_node="validate")` and the run
+  resumes from the breach check, so no second LLM extraction call is needed.
 - **Token control:** `locate()` keeps only windows around covenant keywords (credit agreements run 100+ pages).

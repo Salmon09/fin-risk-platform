@@ -1,8 +1,11 @@
 """Self-correcting covenant-extraction agent (LangGraph).
 
-  locate ──► extract ──► validate ──ok──► check_breach ──breach──► human_review (interrupt) ──► END
-                ▲            │                  └── no breach ─────────────────────────────────► END
+  locate ──► extract ──► validate ──ok──► check_breach ──breach──► explain (RAG) ──► human_review (interrupt) ──► END
+                ▲            │                  └── no breach ───────────────────────────────────────────────► END
                 └── retry ◄──┘ (error + similar past fixes re-injected into the prompt, max 3 attempts)
+
+explain is optional: with an explain_fn, the reviewer gets a note grounded in the compliance
+knowledge base (consequences, waiver / cure options) with [R#] citations before deciding.
 """
 import json
 import re
@@ -45,6 +48,7 @@ class State(TypedDict, total=False):
     result: dict | None
     breaches: list[dict]
     review: dict | None
+    explanation: dict | None
     first_pass_valid: bool
     prev_bad: str
 
@@ -73,7 +77,7 @@ def _strip_fences(s: str) -> str:
     return re.sub(r"^```(?:json)?\s*|\s*```$", "", s.strip())
 
 
-def build_graph(generate_json, memory=None, use_memory: bool = True):
+def build_graph(generate_json, memory=None, use_memory: bool = True, explain_fn=None):
     from .schema import CovenantType
 
     def n_locate(state: State) -> State:
@@ -123,9 +127,16 @@ def build_graph(generate_json, memory=None, use_memory: bool = True):
                 breaches.append({**c, "actual": v})
         return {"breaches": breaches}
 
+    def n_explain(state: State) -> State:
+        try:
+            return {"explanation": explain_fn(state["breaches"])}
+        except Exception as e:  # noqa: BLE001  the reviewer still decides without the note
+            return {"explanation": {"note": f"Explanation unavailable ({str(e)[:120]}).", "sources": []}}
+
     def n_human_review(state: State) -> State:
         # Pauses the graph; resumed with Command(resume={"decision": "...", "reviewer": "...", "note": "..."})
-        decision = interrupt({"doc_id": state["doc_id"], "breaches": state["breaches"]})
+        decision = interrupt({"doc_id": state["doc_id"], "breaches": state["breaches"],
+                              "explanation": state.get("explanation")})
         return {"review": decision}
 
     g = StateGraph(State)
@@ -134,15 +145,30 @@ def build_graph(generate_json, memory=None, use_memory: bool = True):
     g.add_node("validate", n_validate)
     g.add_node("check_breach", n_check_breach)
     g.add_node("human_review", n_human_review)
+    after_breach = "human_review"
+    if explain_fn:
+        g.add_node("explain", n_explain)
+        g.add_edge("explain", "human_review")
+        after_breach = "explain"
     g.set_entry_point("locate")
     g.add_edge("locate", "extract")
     g.add_edge("extract", "validate")
     g.add_conditional_edges("validate", route_after_validate,
                             {"extract": "extract", "check_breach": "check_breach", END: END})
-    g.add_conditional_edges("check_breach", lambda s: "human_review" if s["breaches"] else END,
-                            {"human_review": "human_review", END: END})
+    g.add_conditional_edges("check_breach", lambda s: after_breach if s["breaches"] else END,
+                            {after_breach: after_breach, END: END})
     g.add_edge("human_review", END)
     return g.compile(checkpointer=MemorySaver())
+
+
+def check_financials(graph, config: dict, financials: dict) -> dict[str, Any]:
+    """Re-test an already extracted agreement against new actual figures without calling the LLM
+    again: the state is edited as if 'validate' had just finished, then the graph resumes from
+    check_breach (and pauses at human_review if anything is breached)."""
+    graph.update_state(config, {"financials": financials, "review": None, "explanation": None},
+                       as_node="validate")
+    graph.invoke(None, config)
+    return {"config": config, "state": graph.get_state(config)}
 
 
 def run(graph, doc_id: str, text: str, financials: dict | None = None) -> dict[str, Any]:
